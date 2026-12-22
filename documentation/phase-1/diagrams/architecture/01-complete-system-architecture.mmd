@@ -1,0 +1,35 @@
+flowchart TB
+    subgraph T1["TIER 1 · PRESENTATION (5 React 18 + Vite Portals)"]
+        P1["Customer QR Ordering Portal\n(Proposed · Guest Mobile Web)"]
+        P2["Cashier / Waiter POS Portal\n(Existing + Floor Map Enhancements)"]
+        P3["Kitchen Display System (KDS)\n(Existing + Urgency/Stock Sync)"]
+        P4["Live Table Display\n(Proposed · Public Kiosk Screen)"]
+        P5["Admin Dashboard\n(Existing + Chart.js & Theme Control)"]
+    end
+
+    subgraph T2["TIER 2 · APPLICATION (Central Python Flask REST API)"]
+        GW["Flask App + CORS + Error Handlers"]
+        MW["Security Middleware\nJWT-Extended + @roles_required RBAC"]
+        subgraph MOD["Modular Blueprints & Controllers"]
+            C1["Auth & Kitchen Auth"]
+            C2["Admin & Staff Approvals"]
+            C3["POS & Public Menu/QR"]
+            C4["Payment-First Checkout"]
+            C5["Kitchen & Live Display"]
+            C6["Coupons, Notifications & BI Reports"]
+        end
+        ORM["Flask-SQLAlchemy 3.1.1 + Flask-Migrate"]
+    end
+
+    subgraph T3["TIER 3 · DATA & CLOUD INTEGRATIONS"]
+        DB[("PostgreSQL\nACID Relational DB")]
+        RZP["Razorpay Gateway\nCheckout & HMAC Verify"]
+        CLD["Cloudinary CDN\nMenu & Profile Images"]
+        RES["Resend SDK\nOTP & PDF Invoice Emails"]
+    end
+
+    P1 & P2 & P3 & P4 & P5 -->|HTTPS / REST JSON| GW
+    GW --> MW --> MOD --> ORM --> DB
+    C4 <-->|Order Create & Signature Verify| RZP
+    C2 -->|Image Upload| CLD
+    C1 & C4 -->|OTP & Invoice Emails| RES

@@ -1,0 +1,11 @@
+flowchart LR
+    API["/api/*"]
+    API --> A1["/api/auth/* (Existing)\nSignup, OTP, Login, Reset, Profile"]
+    API --> A2["/api/kitchen/auth/* (Existing)\nKitchen Signup, OTP, Login"]
+    API --> A3["/api/admin/* (Existing)\nDashboard, Products, Tables, Staff, Customers"]
+    API --> A4["/api/cashier/* & /api/pos/* (Existing)\nPOS Menu, Tables, Stats, History"]
+    API --> A5["/api/payments/* (Existing)\nRazorpay Create/Verify, Cash Charge"]
+    API --> A6["/api/kitchen/* (Existing)\nOrders Queue, Stats, Status Update"]
+    API --> A7["/api/orders/* & /api/coupons/* (Existing)\nCancel Order, Coupon CRUD/Apply"]
+    API --> A8["/api/reports/* & /api/notifications/* (Existing)\nBI Analytics, CSV/PDF, Alerts"]
+    API --> A9["/api/public/* & /api/settings/* (Proposed)\nQR Session, Guest Checkout, Live Board, Theme"]

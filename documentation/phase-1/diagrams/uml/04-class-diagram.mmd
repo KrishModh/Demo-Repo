@@ -1,0 +1,106 @@
+classDiagram
+    class User {
+        +int id PK
+        +string name
+        +string email
+        +string password_hash
+        +UserRole role
+        +bool is_active
+        +bool is_verified
+        +string approval_status
+    }
+    class Employee {
+        +int id PK
+        +int user_id FK
+        +string cafe_name
+        +string employee_code
+        +string phone
+        +string profile_image_url
+    }
+    class KitchenUser {
+        +int id PK
+        +string name
+        +string email
+        +string role
+        +string employee_code
+        +bool is_verified
+        +string approval_status
+    }
+    class CafeTable {
+        +int id PK
+        +string table_name
+        +int seat_capacity
+        +bool is_active
+        +string status
+        +string qr_token
+    }
+    class Category {
+        +int id PK
+        +string name
+        +string slug
+        +int display_order
+    }
+    class Product {
+        +int id PK
+        +int category_id FK
+        +string name
+        +string image_url
+        +decimal price
+        +int quantity
+        +string stock_status
+        +bool is_active
+    }
+    class Order {
+        +int id PK
+        +string order_number
+        +int table_id FK
+        +int cashier_id FK
+        +OrderStatus status
+        +decimal subtotal
+        +decimal gst
+        +decimal discount_amount
+        +decimal final_total
+        +string payment_status
+        +string payment_method
+        +string kitchen_status
+        +bool inventory_deducted
+    }
+    class OrderItem {
+        +int id PK
+        +int order_id FK
+        +int product_id FK
+        +string product_name
+        +int quantity
+        +decimal unit_price
+        +decimal line_total
+    }
+    class Coupon {
+        +int id PK
+        +string code
+        +string discount_type
+        +decimal discount_value
+        +int max_usage
+        +int used_count
+        +bool is_active
+    }
+    class QRSession {
+        <<Proposed>>
+        +int id PK
+        +int table_id FK
+        +string session_token
+        +datetime expires_at
+    }
+    class SystemSettings {
+        <<Proposed>>
+        +int id PK
+        +string theme_mode
+        +int urgent_threshold_mins
+    }
+
+    User "1" -- "0..1" Employee : has
+    User "1" -- "0..*" Order : processes
+    CafeTable "1" -- "0..*" Order : hosts
+    CafeTable "1" -- "0..*" QRSession : binds
+    Category "1" -- "0..*" Product : groups
+    Order "1" *-- "1..*" OrderItem : contains
+    Product "0..1" -- "0..*" OrderItem : referenced_in
