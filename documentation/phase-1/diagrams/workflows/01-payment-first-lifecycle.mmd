@@ -1,0 +1,7 @@
+flowchart LR
+    S1["1. Checkout\nCart, Modifiers & Coupon"] --> S2["2. Payment Check\nRazorpay Verify OR Cash Confirm"]
+    S2 -->|"Payment Failed"| FAIL["Stay Pending / Retry\n(Never Sent to KDS)"]
+    S2 -->|"Payment Confirmed"| S3["3. Order Confirmed\nstatus=sent_to_kitchen\n+ Resend Invoice Email"]
+    S3 --> S4["4. To Cook\nQueued Chronologically in KDS"]
+    S4 --> S5["5. Preparing\nChef Starts + Stock Sync\n(Cancellation Locked)"]
+    S5 --> S6["6. Ready\nShown on Live Table Display"]

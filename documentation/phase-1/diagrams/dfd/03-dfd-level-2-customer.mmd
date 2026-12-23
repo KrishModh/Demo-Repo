@@ -1,0 +1,16 @@
+flowchart LR
+    CUST["Customer"] -->|"Scan QR Token"| P21(("2.1\nQR Table\nResolution"))
+    P21 <-->|"Validate qr_token"| D4[("tables")]
+    P21 <-->|"Create Session"| D7[("qr_sessions (Proposed)")]
+    P21 -->|"Table Context"| CUST
+
+    CUST -->|"Browse & Filter"| P22(("2.2\nPublic Menu\n& Stock Check"))
+    P22 <--|"Active Items & Images"| D2[("products / categories")]
+
+    CUST -->|"Items + Coupon"| P23(("2.3\nCart & Coupon\nCalculation"))
+    P23 <--|"Validate Coupon"| D5[("coupons")]
+    P23 -->|"Subtotal, Discount, 5% GST"| CUST
+
+    CUST -->|"Checkout + Customer Info"| P24(("2.4\nCreate Pending\nOrder"))
+    P24 -->|"status=CART, pending"| D3[("orders / order_items")]
+    P24 -->|"Redirect to Payment 3.0"| PAY["Payment Processing (3.0)"]

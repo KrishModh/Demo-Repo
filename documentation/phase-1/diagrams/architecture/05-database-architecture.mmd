@@ -1,0 +1,5 @@
+flowchart TB
+    APP["Flask Controllers"] --> SA["SQLAlchemy 2.0 ORM"]
+    SA --> POOL["Connection Pool\n(pre_ping=True, recycle=300s)"]
+    POOL --> PG[("PostgreSQL Database\n10 Existing + 4 Proposed Tables")]
+    MIG["Flask-Migrate / Alembic"] -.->|Schema Versioning| PG

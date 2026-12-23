@@ -1,0 +1,30 @@
+flowchart LR
+    CUST(["Customer (Guest)"])
+    CASH(["Cashier / Waiter"])
+    KITCH(["Kitchen Staff"])
+    ADM(["Admin"])
+    PUB(["Public Guest"])
+
+    subgraph SYS["BrewSync Smart Cafe Ecosystem"]
+        UC1["Scan Table QR & Browse Menu (Proposed)"]
+        UC2["Manage Cart & Apply Coupon"]
+        UC3["Pay via Razorpay (Pay-First)"]
+        UC4["Track Live Order Status (Proposed)"]
+        UC5["Manage Floor Map (Empty/Occupied/Dirty)"]
+        UC6["Create Assisted POS Order & Collect Cash/RZP"]
+        UC7["Cancel Pre-Prep Order"]
+        UC8["Process KDS Queue (To Cook -> Preparing -> Ready)"]
+        UC9["View Live Table Display (Proposed)"]
+        UC10["Manage Products, Stock & Categories"]
+        UC11["Approve / Reject / Manage Staff"]
+        UC12["Configure Tables, QR Codes & Coupons"]
+        UC13["View Chart.js Analytics & Export CSV/PDF"]
+        UC14["Control System-Wide Dark/Light Theme (Proposed)"]
+        UC15["Staff Signup, Email OTP & JWT Login"]
+    end
+
+    CUST --> UC1 & UC2 & UC3 & UC4
+    CASH --> UC15 & UC5 & UC6 & UC2 & UC3 & UC7
+    KITCH --> UC15 & UC8
+    PUB --> UC9
+    ADM --> UC15 & UC10 & UC11 & UC12 & UC13 & UC14

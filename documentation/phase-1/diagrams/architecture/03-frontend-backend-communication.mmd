@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant UI as React 18 Portal (Axios)
+    participant CORS as Flask-Cors
+    participant JWT as JWT / RBAC Middleware
+    participant CTRL as Flask Controller
+    participant DB as PostgreSQL
+
+    UI->>CORS: HTTP Request (Authorization: Bearer JWT)
+    CORS->>JWT: Validate Origin & Route Policy
+    alt Protected Staff Route
+        JWT->>JWT: verify_jwt_in_request() & check role claim
+        JWT-->>UI: 401/403 if invalid/unauthorized
+    end
+    JWT->>CTRL: Dispatch to Controller
+    CTRL->>DB: SQLAlchemy Query / ACID Transaction
+    DB-->>CTRL: Model Result / Commit
+    CTRL-->>UI: JSON Response

@@ -1,0 +1,105 @@
+erDiagram
+    USERS ||--o| EMPLOYEES : "1:1 profile"
+    USERS ||--o{ ORDERS : "1:N cashier processes"
+    TABLES ||--o{ ORDERS : "1:N hosts"
+    TABLES ||--o{ QR_SESSIONS : "1:N [Proposed]"
+    QR_SESSIONS ||--o{ ORDERS : "1:N [Proposed]"
+    CATEGORIES ||--o{ PRODUCTS : "1:N groups"
+    ORDERS ||--|{ ORDER_ITEMS : "1:N contains"
+    PRODUCTS ||--o{ ORDER_ITEMS : "1:N ordered in"
+    COUPONS ||--o{ ORDERS : "0..N applied to"
+    ORDERS ||--o{ PAYMENTS : "1:N [Proposed]"
+    PRODUCTS ||--o{ INVENTORY_LOGS : "1:N [Proposed]"
+
+    USERS {
+        int id PK
+        string name
+        string email UK
+        enum role
+        bool is_verified
+        string approval_status
+    }
+    EMPLOYEES {
+        int id PK
+        int user_id FK
+        string employee_code UK
+        string phone
+    }
+    KITCHEN_USERS {
+        int id PK
+        string email UK
+        string employee_code UK
+        string approval_status
+    }
+    TABLES {
+        int id PK
+        string table_name UK
+        int seat_capacity
+        string status
+        string qr_token "Proposed UK"
+    }
+    CATEGORIES {
+        int id PK
+        string name UK
+        string slug UK
+    }
+    PRODUCTS {
+        int id PK
+        int category_id FK
+        string name
+        decimal price
+        int quantity
+        string stock_status
+    }
+    ORDERS {
+        int id PK
+        string order_number UK
+        int table_id FK
+        int cashier_id FK
+        enum status
+        decimal final_total
+        string payment_status
+        string kitchen_status
+        bool inventory_deducted
+    }
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int product_id FK
+        string product_name
+        int quantity
+        decimal line_total
+    }
+    COUPONS {
+        int id PK
+        string code UK
+        string discount_type
+        decimal discount_value
+        int max_usage
+        int used_count
+    }
+    QR_SESSIONS {
+        int id PK
+        int table_id FK
+        string session_token UK
+        datetime expires_at
+    }
+    SYSTEM_SETTINGS {
+        int id PK
+        string theme_mode
+        int urgent_threshold_mins
+    }
+    PAYMENTS {
+        int id PK
+        int order_id FK
+        string gateway
+        decimal amount
+        string status
+    }
+    INVENTORY_LOGS {
+        int id PK
+        int product_id FK
+        int order_id FK
+        int delta
+        string reason
+    }
