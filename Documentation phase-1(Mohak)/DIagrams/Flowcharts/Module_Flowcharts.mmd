@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph M1["Module 1: Auth & 4-Layer Security [Existing]"]
+        A1([Start]) --> A2["Signup + scrypt Hash + Resend OTP"] --> A3{"OTP & Admin<br/>Approved?"}
+        A3 -->|No| A4["HTTP 403 Blocked"]
+        A3 -->|Yes| A5["Issue 8h JWT + @roles_required"] --> A6([Authorized])
+    end
+
+    subgraph M2["Module 2: Customer QR Ordering [Proposed]"]
+        B1([Scan QR]) --> B2["Resolve qr_token -> QRSession"] --> B3["Menu + Cart + Coupon + 5% GST"] --> B4{"Razorpay HMAC<br/>Verified?"}
+        B4 -->|No| B5["Pending / Retry"]
+        B4 -->|Yes| B6["Dispatch KDS + Live Tracker"] --> B7([End])
+    end
+
+    subgraph M3["Module 3: Cashier POS & Cancel Lock [Existing/Partial]"]
+        C1([Cashier JWT]) --> C2["Floor Map + Cart + Razorpay/Cash"] --> C3["Paid + sent_to_kitchen + Invoice"]
+        C3 --> C4{"Cancel While<br/>to_cook?"}
+        C4 -->|Yes| C5["Restore Stock & Free Table"]
+        C4 -->|No| C6["HTTP 400 Cancel Locked"]
+    end
+
+    subgraph M4["Module 4: Kitchen Display & Live Board [Existing/Prop]"]
+        D1([KDS Poll]) --> D2["FIFO Paid Queue + >8m URGENT"] --> D3["Start Preparing (Cancel Locked)"] --> D4["Stock Sync + Mark Ready"] --> D5["Live Display (Order # & Table # Only)"]
+    end
+
+    subgraph M5["Module 5: Admin Governance & BI [Existing/Partial]"]
+        E1([Admin JWT]) --> E2["Catalog + Cloudinary + 3-Tier Stock"] --> E3["Staff Approvals + Tables/QR + Coupons"] --> E4["CSV/PDF Reports + Chart.js + Global Theme"]
+    end
