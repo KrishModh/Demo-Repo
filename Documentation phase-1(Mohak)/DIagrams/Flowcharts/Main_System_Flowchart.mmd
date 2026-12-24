@@ -1,0 +1,22 @@
+flowchart TD
+    START([Start: BrewSync System]) --> ROLE{"Select Portal / User Role"}
+    ROLE -->|"Customer [Proposed]"| QR["Scan Table QR -> Bind Table Session"]
+    ROLE -->|"Cashier [Existing]"| CLOG["Staff Login (JWT role=cashier)"]
+    ROLE -->|"Kitchen [Existing]"| KLOG["Kitchen Login (JWT role=kitchen)"]
+    ROLE -->|"Admin [Existing]"| ALOG["Admin Login (JWT role=admin)"]
+    ROLE -->|"Public Screen [Proposed]"| LDISP["Poll /api/public/live-display (5s)"]
+
+    QR --> CART["Build Cart, Apply Coupon & Compute 5% GST"]
+    CLOG --> FMAP["Inspect Floor Map & Select Table"] --> CART
+    CART --> PAY{"Payment Confirmed?<br/>(Razorpay HMAC or Cashier Cash)"}
+    PAY -->|"No"| RETRY["Order Stays Pending (NEVER Sent to KDS)"] --> CART
+    PAY -->|"Yes"| COMMIT["Atomic DB Commit: Paid + sent_to_kitchen<br/>Deduct Stock + Async Resend Invoice"]
+
+    COMMIT --> KQ["Order Enters KDS Chronological Queue (To Cook)"]
+    KLOG --> KQ
+    KQ --> PREP["Chef Taps Start Preparing (Cancel LOCKED)"]
+    PREP --> READY["Chef Taps Mark Ready (completed)"]
+    READY --> LDISP
+    READY --> TURN["Serve Guest -> Mark Table Dirty -> Clean -> Empty"] --> END([End])
+
+    ALOG --> ADMOPS["Manage Catalog/Stock, Staff Approvals,<br/>Coupons, Tables/QR, Reports & Global Theme"] --> END
