@@ -1,0 +1,22 @@
+flowchart LR
+    CUST["Customer"]
+    CASH["Cashier / Waiter"]
+    KITCH["Kitchen Staff"]
+    ADM["Admin"]
+
+    SYS["BrewSync System\n(Web Portals + Flask REST API)"]
+    DB[("PostgreSQL\nDatabase")]
+
+    CUST -->|"Scan QR, order, pay online & track status\n(Phase 2)"| SYS
+    SYS -->|"Menu, bill & live status"| CUST
+
+    CASH -->|"Manage tables, create orders,\ncollect Cash/Razorpay & pre-prep cancel"| SYS
+    SYS -->|"Floor map, receipts & order history"| CASH
+
+    KITCH -->|"Update status\n(To Cook -> Preparing -> Ready)"| SYS
+    SYS -->|"Paid FIFO order queue & menu"| KITCH
+
+    ADM -->|"Manage menu, stock, staff,\ncoupons, tables & settings"| SYS
+    SYS -->|"Reports (CSV/PDF), alerts & KPIs"| ADM
+
+    SYS <-->|"Store & retrieve orders, users,\nmenu, stock, tables & payments"| DB
