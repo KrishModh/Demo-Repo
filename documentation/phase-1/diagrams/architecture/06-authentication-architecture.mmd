@@ -1,4 +1,0 @@
-flowchart LR
-    L1["Layer 1: Resend Email OTP\n6-digit code, 5-min expiry"] --> L2["Layer 2: Werkzeug scrypt\nSalted password & reset-OTP hashing"]
-    L2 --> L3["Layer 3: Flask-JWT-Extended\n8-hour signed Bearer token + role claim"]
-    L3 --> L4["Layer 4: Custom Flask RBAC\n@roles_required('admin'|'cashier'|'kitchen')"]

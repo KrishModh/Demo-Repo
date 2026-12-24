@@ -1,8 +1,0 @@
-flowchart LR
-    CORE["Central Flask API + PostgreSQL"]
-
-    CORE <-->|"Public QR Token + Razorpay"| CUST["1. Customer QR Portal\n(Role: Guest Customer)"]
-    CORE <-->|"JWT (cashier) + Floor Map"| CASH["2. Cashier / Waiter POS\n(Role: cashier)"]
-    CORE <-->|"JWT (kitchen) + Paid Queue"| KDS["3. Kitchen Display System\n(Role: kitchen)"]
-    CORE -->|"Public Read-Only Poll (5s)"| LTD["4. Live Table Display\n(Role: Public Screen)"]
-    CORE <-->|"JWT (admin) + BI/Config"| ADM["5. Admin Dashboard\n(Role: admin)"]
