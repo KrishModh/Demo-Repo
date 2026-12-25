@@ -1,0 +1,28 @@
+flowchart TD
+    S([Start: Guest Arrives]) --> M{"Order Channel?"}
+    M -->|"QR Self-Service [Proposed]"| Q1["Scan Table QR Token & Bind Session"]
+    M -->|"Cashier POS [Existing]"| C1["Cashier Selects Table on Floor Map"]
+
+    Q1 --> B["Browse Active Menu & Build Cart"]
+    C1 --> B
+    B --> CPN["Apply Optional Coupon & Compute 5% GST Server-Side"]
+    CPN --> INFO["Enter Customer Name, Email & Phone"]
+    INFO --> PAY{"Payment Method?"}
+
+    PAY -->|"Razorpay Online"| R1["Create Razorpay Order & Pending CART Order"]
+    R1 --> R2["Complete Razorpay Checkout Modal"]
+    R2 --> R3{"HMAC-SHA256 Signature Valid?"}
+    R3 -->|"No"| RFAIL["Keep Order Pending / Allow Retry<br/>(NEVER Sent to Kitchen)"] --> PAY
+    R3 -->|"Yes"| CONF["Atomic Commit: payment_status=paid,<br/>status=sent_to_kitchen, Deduct Stock"]
+
+    PAY -->|"Cash (Cashier Only)"| CASH_OK["Cashier Confirms Cash Payment (CASH-UUID)"] --> CONF
+
+    CONF --> PAR1["Async Resend Invoice Email"]
+    CONF --> K1["Appear Chronologically in KDS (To Cook)"]
+    K1 --> CAN{"Pre-Prep Cancel Requested?"}
+    CAN -->|"Yes (to_cook only)"| CANC["Cancel Order, Restore Stock & Reset Table Empty"] --> Z([End])
+    CAN -->|"No"| K2["Chef Taps Start Preparing (Cancel LOCKED)"]
+    K2 --> L1["Live Display Shows PREPARING"]
+    L1 --> K3["Chef Taps Mark Ready (completed)"]
+    K3 --> L2["Live Display Shows READY TO SERVE"]
+    L2 --> SRV["Serve Guest -> Table Dirty -> Cleaned -> Empty"] --> Z

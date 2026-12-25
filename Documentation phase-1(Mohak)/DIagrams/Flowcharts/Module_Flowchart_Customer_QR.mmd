@@ -1,0 +1,19 @@
+flowchart TD
+    S([Start: Guest Scans Table QR]) --> T1["GET /api/public/tables/qr_token"]
+    T1 --> V1{"Active CafeTable Found?"}
+    V1 -->|"No"| E1["Show Friendly Staff-Assist Banner (404)"] --> Z([End])
+    V1 -->|"Yes"| SESS["Create/Resume Table-Scoped QRSession"]
+    SESS --> MENU["GET /api/public/menu<br/>Display Categories, Cloudinary Photos & Stock"]
+    MENU --> CART["Add In-Stock Items & Optional Notes to Cart"]
+    CART --> CPN{"Apply Promo Coupon?"}
+    CPN -->|"Yes"| VCPN["POST /api/public/coupons/apply<br/>Validate Expiry, Min Spend & Max Usage"]
+    VCPN --> TOT["Display Subtotal, Discount, 5% GST & Final Total"]
+    CPN -->|"No"| TOT
+    TOT --> DET["Enter Customer Name, Email & Phone"]
+    DET --> CR["POST /api/public/payments/create-order<br/>Create Razorpay Order + Pending CART Order"]
+    CR --> MOD["Guest Completes Razorpay Checkout Modal"]
+    MOD --> VF["POST /api/public/payments/verify (HMAC-SHA256)"]
+    VF --> VOK{"Signature Verified?"}
+    VOK -->|"No"| RETRY["Order Stays Pending; Show Retry Option"] --> MOD
+    VOK -->|"Yes"| DISP["Commit Paid + sent_to_kitchen + Stock Sync<br/>Trigger Async Resend Invoice"]
+    DISP --> TRK["Poll /api/public/orders/order_no/status<br/>Track To Cook -> Preparing -> Ready"] --> Z

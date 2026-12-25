@@ -1,0 +1,28 @@
+gantt
+    title BrewSync Capstone Project Timeline (Verified Phase 1 + Estimated Post-Evaluation Phases)
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+
+    section Phase 1: Analysis, Design & Baseline Audit [Completed]
+    Problem Analysis & 10 Objectives Definition       :done, p1a, 2026-12-01, 2026-12-10
+    Reference Codebase Audit (3 Portals + Flask API)  :done, p1b, 2026-12-08, 2026-12-16
+    Project Title Finalized (BrewSync)                :milestone, m1, 2026-12-17, 0d
+    System Architecture, UML, DFD & ER Modeling       :done, p1c, 2026-12-17, 2026-12-24
+    First Evaluation Documentation & Viva Prep        :done, p1d, 2026-12-22, 2026-12-27
+    First Evaluation Milestone                        :milestone, m2, 2026-12-28, 0d
+
+    section Phase 2: Guest Portals & DB Extensions [Estimated]
+    4 Extension DB Tables & Alembic Migrations        :active, p2a, 2027-01-04, 14d
+    Public REST APIs (/api/public/*) & QR Tokens      :p2b, 2027-01-11, 18d
+    Customer QR Ordering Portal (React + Vite)        :p2c, 2027-01-18, 21d
+    Live Table Display Kiosk (Privacy-First Board)    :p2d, 2027-01-25, 14d
+
+    section Phase 3: Partial Feature Completion [Estimated]
+    Floor Map Dirty States & KDS Urgency Badges       :p3a, 2027-02-08, 14d
+    Admin Chart.js Analytics & Printable Table QRs    :p3b, 2027-02-15, 14d
+    ReportLab PDF Invoice Emails & Global Theme Sync  :p3c, 2027-02-22, 14d
+
+    section Phase 4: Testing, Hardening & Final Submission [Estimated]
+    Unit, Integration & Functional Testing (TC01-20)  :p4a, 2027-03-08, 14d
+    Security Hardening, Rate Limiting & Staging Demo  :p4b, 2027-03-18, 10d
+    Final Report, Live Screenshots & Final Evaluation :p4c, 2027-03-25, 10d
