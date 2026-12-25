@@ -8,8 +8,6 @@
 
 BrewSync is a role-based, multi-portal cafe management and ordering system designed to replace manual cafe workflows with a single digital platform. It connects dedicated web portals around one centralized Python Flask REST API and a PostgreSQL database using a **Payment-First Order Routing** workflow, where payment is verified before orders reach the kitchen.
 
-> **Branch Note:** This branch currently contains only the Phase-1 project documentation and Mermaid diagrams. The application source code (`admin/`, `cashier/`, `kitchen/`, `customer/`, `display/`, `backend/`), dependency files (`package.json`, `requirements.txt`), and `.env.example` are not present in this branch.
-
 ## Problem Statement
 
 - Handwritten order slips and verbal kitchen relays cause missed modifiers, wrong items, and delays during peak hours.
