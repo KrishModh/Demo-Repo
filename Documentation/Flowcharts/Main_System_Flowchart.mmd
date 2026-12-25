@@ -1,10 +1,10 @@
 flowchart TD
     START([Start: BrewSync System]) --> ROLE{"Select Portal / User Role"}
-    ROLE -->|"Customer [Proposed]"| QR["Scan Table QR -> Bind Table Session"]
-    ROLE -->|"Cashier [Existing]"| CLOG["Staff Login (JWT role=cashier)"]
-    ROLE -->|"Kitchen [Existing]"| KLOG["Kitchen Login (JWT role=kitchen)"]
-    ROLE -->|"Admin [Existing]"| ALOG["Admin Login (JWT role=admin)"]
-    ROLE -->|"Public Screen [Proposed]"| LDISP["Poll /api/public/live-display (5s)"]
+    ROLE -->|"Customer"| QR["Scan Table QR -> Bind Table Session"]
+    ROLE -->|"Cashier"| CLOG["Staff Login (JWT role=cashier)"]
+    ROLE -->|"Kitchen"| KLOG["Kitchen Login (JWT role=kitchen)"]
+    ROLE -->|"Admin"| ALOG["Admin Login (JWT role=admin)"]
+    ROLE -->|"Public Screen"| LDISP["Poll /api/public/live-display (5s)"]
 
     QR --> CART["Build Cart, Apply Coupon & Compute 5% GST"]
     CLOG --> FMAP["Inspect Floor Map & Select Table"] --> CART
