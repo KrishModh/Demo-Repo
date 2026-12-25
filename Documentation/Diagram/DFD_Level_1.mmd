@@ -1,0 +1,68 @@
+flowchart TB
+    CUST["Customer (QR)"]
+    CASH["Cashier / Waiter"]
+    KITCH["Kitchen Staff"]
+    ADM["Admin"]
+    PUB["Live Table Display"]
+    RZP["Razorpay"]
+    CLD["Cloudinary"]
+    RES["Resend"]
+
+    P1(("1.0<br/>Auth, OTP &<br/>RBAC Control"))
+    P2(("2.0<br/>Order, Cart &<br/>Coupon Capture"))
+    P3(("3.0<br/>Payment-First<br/>Verification"))
+    P4(("4.0<br/>Kitchen KDS &<br/>Stock Sync"))
+    P5(("5.0<br/>Admin Catalog,<br/>Staff & BI"))
+    P6(("6.0<br/>Table Floor &<br/>Live Display"))
+
+    D1[("D1: users / employees / kitchen_users")]
+    D2[("D2: categories / products")]
+    D3[("D3: orders / order_items")]
+    D4[("D4: tables")]
+    D5[("D5: coupons")]
+    D6[("D6: notifications")]
+    D7[("D7: qr_sessions / system_settings [Proposed]")]
+
+    CASH --> P1
+    KITCH --> P1
+    ADM --> P1
+    P1 <--> D1
+    P1 --> RES
+
+    CUST --> P2
+    CASH --> P2
+    P2 <--> D2
+    P2 <--> D3
+    P2 <--> D4
+    P2 <--> D5
+    P2 <--> D7
+    P2 --> P3
+
+    CASH --> P3
+    P3 <--> RZP
+    P3 <--> D3
+    P3 <--> D5
+    P3 --> RES
+    P3 -->|"Paid Order Only"| P4
+
+    KITCH --> P4
+    P4 <--> D2
+    P4 <--> D3
+    P4 <--> D6
+    P4 --> P6
+
+    ADM --> P5
+    P5 <--> D1
+    P5 <--> D2
+    P5 <--> D3
+    P5 <--> D4
+    P5 <--> D5
+    P5 <--> D6
+    P5 <--> D7
+    P5 --> CLD
+
+    CASH --> P6
+    P6 <--> D3
+    P6 <--> D4
+    P6 <--> D7
+    P6 -->|"Order # & Table #"| PUB

@@ -1,0 +1,16 @@
+flowchart TD
+    S([Start: Staff Signup]) --> REG["POST /api/auth/signup or /api/kitchen/auth/signup<br/>Hash Password with Werkzeug scrypt"]
+    REG --> OTP["Layer 1: Send 6-Digit Email OTP via Resend<br/>(5-Minute Expiry)"]
+    OTP --> VER{"OTP Valid & Not Expired?"}
+    VER -->|"No"| ERR1["HTTP 400: Invalid/Expired OTP<br/>Allow Resend OTP"] --> OTP
+    VER -->|"Yes"| VOK["Set is_verified = True<br/>Status = Pending Admin Approval"]
+    VOK --> ADM{"Admin Approves Staff?<br/>(PATCH /employee-requests/id/approve)"}
+    ADM -->|"Rejected / Pending"| BLK["HTTP 403: Awaiting Approval or Rejected"] --> Z([End])
+    ADM -->|"Approved"| LOG["Staff Submits Login Credentials"]
+    LOG --> PWD{"scrypt Password Check<br/>+ is_active == True?"}
+    PWD -->|"No"| ERR2["HTTP 401: Invalid Credentials"] --> Z
+    PWD -->|"Yes"| JWT["Layer 3: Issue 8-Hour HS256 JWT<br/>with Role Claim (admin/cashier/kitchen)"]
+    JWT --> REQ["API Request with Authorization: Bearer JWT"]
+    REQ --> RBAC{"Layer 4: @roles_required<br/>Matches Endpoint Policy?"}
+    RBAC -->|"No"| FORB["HTTP 403 Forbidden"] --> Z
+    RBAC -->|"Yes"| OK["HTTP 200: Execute Controller & PostgreSQL TX"] --> Z
