@@ -5,15 +5,13 @@
 - **In-Scope (Capstone Target):** Single-branch cafe operations across five React 18 + Vite portals, one Flask 3.1.0 REST API, a PostgreSQL database (10 existing + 4 proposed tables), 3–5 second HTTP polling, and Razorpay, Cloudinary, and Resend integrations.
 - **Out-of-Scope (Post-Capstone Future Scope):** PWA offline mode, WebSockets (`Flask-SocketIO`), AI demand forecasting, multi-branch tenant management, and advanced cohort BI.
 
-> *(Note: The original PPT file is not present in this repository. All portals, roles, and functionalities below are compiled from the reconciled PPT blueprint and baseline audit documented in `First_Evaluation_Project_Documentation.pdf`.)*
-
 ---
 
 ## Portals, Roles, and Functional Modules
 
 ### 1. Authentication & 4-Layer Security Module
 - **Target Roles:** Admin, Cashier / Waiter, Kitchen Staff
-- **Status:** Completed
+- **Status:** Partially Completed
 - **Purpose:** Secures all staff portals and controls account onboarding and session access.
 - **Main Functionalities:**
   - Staff signup with 6-digit Resend email OTP verification (5-minute expiry).
@@ -24,7 +22,7 @@
 
 ### 2. Customer QR Ordering Portal (`customer/`)
 - **Target Role:** Customer (Dine-in Guest)
-- **Status:** Planned (Not Started — Phase 2)
+- **Status:** Pending
 - **Purpose:** Enables contactless self-service ordering from the table without requiring a login.
 - **Main Functionalities:**
   - Table QR token (`qr_token`) scanning bound to a table `QRSession`.
@@ -35,7 +33,7 @@
 
 ### 3. Cashier / Waiter POS Portal (`cashier/`)
 - **Target Role:** Cashier / Waiter
-- **Status:** Core Completed / Floor Map Partially Completed
+- **Status:** Pending
 - **Purpose:** Provides a front-of-house terminal for table tracking, assisted ordering, and billing.
 - **Main Functionalities:**
   - Interactive floor map showing `Empty`, `Occupied` (with paid kitchen stage), and `Dirty` tables *(full transitions and stage badges partially completed)*.
@@ -46,7 +44,7 @@
 
 ### 4. Payment-First & Invoicing Module (Shared Backend Service)
 - **Target Roles:** Customer (via QR), Cashier / Waiter
-- **Status:** Cashier Flow Completed / QR & PDF Invoice Attachment Partial
+- **Status:** Pending
 - **Purpose:** Ensures no unpaid order ever reaches the kitchen and generates audit-safe billing records.
 - **Main Functionalities:**
   - Server-authoritative subtotal, discount, and 5% GST calculation.
@@ -57,7 +55,7 @@
 
 ### 5. Kitchen Display System — KDS Portal (`kitchen/`)
 - **Target Role:** Kitchen Staff
-- **Status:** Core Completed / Urgency & Stock Indicators Partially Completed
+- **Status:** Pending
 - **Purpose:** Gives chefs a real-time digital queue of strictly paid orders for smooth preparation.
 - **Main Functionalities:**
   - Dedicated kitchen staff authentication (`kitchen_users`).
@@ -68,7 +66,7 @@
 
 ### 6. Live Table Display Kiosk (`display/`)
 - **Target Role:** Public Guest (Wall-Mounted TV / Kiosk)
-- **Status:** Planned (Not Started — Phase 2)
+- **Status:** Pending
 - **Purpose:** Displays order preparation readiness publicly without exposing personal or item details.
 - **Main Functionalities:**
   - Read-only wall board split into `PREPARING` and `READY TO SERVE`.
@@ -78,7 +76,7 @@
 
 ### 7. Admin Dashboard & BI Portal (`admin/`)
 - **Target Role:** Admin / Cafe Owner
-- **Status:** Core Completed / Analytics Charts, Table QR & Global Theme Partial
+- **Status:** Pending
 - **Purpose:** Provides centralized catalog, inventory, staff, table, and reporting governance.
 - **Main Functionalities:**
   - Product and category CRUD with Cloudinary CDN image uploads.
