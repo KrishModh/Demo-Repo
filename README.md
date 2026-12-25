@@ -33,7 +33,7 @@ Documentation/
 
 ## Documentation Contents
 
-- [`Documentation/Information/`](Documentation/Information/) — Core Phase-1 written documents covering project details, technology stack, problem statement, proposed solution, project scope/modules, and a high-level system overview diagram.
+- [`Documentation/Information/`](Documentation/Information/) — Core documents covering project details, technology stack, problem statement, proposed solution, project scope/modules, and a high-level system overview diagram.
 - [`Documentation/Diagram/`](Documentation/Diagram/) — System design diagrams covering architecture, use cases, data flow (Level 0 and Level 1), database schema (ER), activity flow, and payment sequence.
 - [`Documentation/Flowcharts/`](Documentation/Flowcharts/) — Operational flowcharts showing the overall system workflow and individual module workflows (auth, customer QR, cashier POS, kitchen KDS, and admin governance).
 
